@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.HashMap;
 
 /**
  * Each method below corresponds to one problem on the study guide.
@@ -140,7 +141,23 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
-    return null;
+    Map<Integer, Integer> count = new HashMap<>();
+    ListNode current = head;
+
+    while(current != null)
+    {
+      int num = current.data;
+      if(count.containsKey(num))
+      {
+        count.put(num, count.get(num) + 1);
+      }
+      else
+      {
+        count.put(num, 1);
+      }
+      current = current.next;
+    }
+    return count;
   }
 
   /**
