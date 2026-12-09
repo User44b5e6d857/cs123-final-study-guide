@@ -180,8 +180,79 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int listLowest = head.data;
+    int listHighest = head.data;
+    ListNode current = head;
+
+    while(current != null)
+    {
+      if(current.data > listHighest)
+      {
+        listHighest = current.data;
+      }
+
+      if(current.data < listLowest)
+      {
+        listLowest = current.data;
+      }
+      current = current.next;
+    }
+
+    int listRange = listHighest - listLowest;
+
+    int treeLowest = treeLowest(root);
+    int treeHighest = treeHighest(root);
+    int treeRange = treeHighest - treeLowest;
+
+    if(listRange > treeRange)
+    {
+      return "list";
+    }
+
+    else if(treeRange > listRange)
+    {
+      return "tree";
+    }
+
+    return "equal";
   }
+
+    public static int treeLowest(TreeNode node)
+    {
+      if(node == null) return Integer.MAX_VALUE;
+
+      int lowest = node.data;
+      int leftLowest = treeLowest(node.left);
+      if(leftLowest < lowest)
+      {
+        lowest = leftLowest;
+      }
+
+      int rightLowest = treeLowest(node.right);
+      if(rightLowest < lowest)
+      {
+        lowest = rightLowest;
+      }
+      return lowest;
+    }
+
+    public static int treeHighest(TreeNode node)
+    {
+      if(node == null) return Integer.MIN_VALUE;
+      int highest = node.data;
+      int leftHighest = treeHighest(node.left);
+      if(leftHighest > highest)
+      {
+        highest = leftHighest;
+      }
+
+      int rightHighest = treeHighest(node.right);
+      if(rightHighest > highest)
+      {
+        highest = rightHighest;
+      }
+      return highest;
+    }
 
   /**
    * Returns which has a higher average value: the given linked list or
