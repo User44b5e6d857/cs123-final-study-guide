@@ -47,7 +47,25 @@ public class StudyGuide {
    * @return the largest of the last 3 values in the list
    */
   public static int maxOfLastThree(ListNode head) {
-    return 0;
+    ListNode current = head;
+
+    while(current.next.next.next != null)
+    {
+      current = current.next;
+    }
+
+    int largest = current.data;
+
+    if(current.next.data > largest)
+    {
+      largest = current.next.data;
+    }
+
+    if(current.next.next.data > largest)
+    {
+      largest = current.next.next.data;
+    }
+    return largest;
   }
 
   /**
